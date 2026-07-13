@@ -20,6 +20,32 @@
   a:hover { color: inherit; }
   image-slot { display: block; width: 100%; height: 100%; }
   @keyframes floatUp { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .jk-hamburger { display: none; }
+  @media (max-width: 960px) {
+    .jk-hero { grid-template-columns: 1fr !important; gap: 36px !important; padding: 52px 28px 60px !important; }
+    .jk-why { grid-template-columns: 1fr !important; gap: 36px !important; }
+    .jk-about { grid-template-columns: 1fr !important; gap: 36px !important; }
+    .jk-contact { grid-template-columns: 1fr !important; gap: 36px !important; }
+    .jk-sec { padding-top: 60px !important; padding-bottom: 60px !important; }
+    .jk-h1 { font-size: 42px !important; }
+    .jk-h2 { font-size: 32px !important; }
+  }
+  @media (max-width: 640px) {
+    .jk-navlinks { display: none !important; }
+    .jk-hamburger { display: flex !important; }
+    .jk-langwrap { margin-left: auto !important; }
+    .jk-navwrap { padding: 12px 18px !important; gap: 12px !important; }
+    .jk-grid3 { grid-template-columns: 1fr !important; }
+    .jk-why-cards { grid-template-columns: 1fr !important; }
+    .jk-trust { grid-template-columns: 1fr 1fr !important; padding-left: 18px !important; padding-right: 18px !important; }
+    .jk-hero { padding: 32px 18px 44px !important; gap: 28px !important; }
+    .jk-sec { padding: 48px 18px !important; }
+    .jk-h1 { font-size: 33px !important; }
+    .jk-h2 { font-size: 27px !important; }
+  }
+  @media (max-width: 960px) and (min-width: 641px) {
+    .jk-grid3 { grid-template-columns: 1fr 1fr !important; }
+  }
 </style>
 </helmet>
 <div ref="{{ rootRef }}" style="--green:#1f7a3d; --green-deep:#123e22; --green-mid:#2e8b4e; --yellow:#f4c430; --red:#d84a3f; --bg:#faf9f4; --tint:#edf4ee; --ink:#16201a; --muted:#5d6b60; --line:#e4e2d6; --card:#ffffff; background:var(--bg); color:var(--ink); font-family:'DM Sans',system-ui,sans-serif; min-height:100vh; -webkit-font-smoothing:antialiased; line-height:1.55;">
@@ -33,37 +59,56 @@
 
   <!-- NAV -->
   <header style="position:sticky; top:0; z-index:50; background:rgba(250,249,244,.88); backdrop-filter:blur(12px); border-bottom:1px solid var(--line);">
-    <div style="max-width:1200px; margin:0 auto; padding:14px 32px; display:flex; align-items:center; gap:28px;">
+    <div class="jk-navwrap" style="max-width:1200px; margin:0 auto; padding:14px 32px; display:flex; align-items:center; gap:28px;">
       <a href="#pocetna" style="display:inline-flex; flex-direction:column; align-items:flex-start; gap:3px; margin-right:8px;">
         <img src="assets/joker-logo.png" alt="Joker" style="height:26px; width:auto; display:block; margin-left:4px;">
         <span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:22px; letter-spacing:-.02em; line-height:1;">Joker</span>
       </a>
-      <nav style="display:flex; gap:26px; margin-left:auto; align-items:center;">
+      <nav class="jk-navlinks" style="display:flex; gap:26px; margin-left:auto; align-items:center;">
         <a href="#pocetna" data-k="nav_home" style="font-size:15px; font-weight:500; color:var(--ink);">Početna</a>
         <a href="#kategorije" data-k="nav_cat" style="font-size:15px; font-weight:500; color:var(--ink);">Kategorije</a>
         <a href="#cenovnik" data-k="nav_price" style="font-size:15px; font-weight:500; color:var(--ink);">Cenovnik</a>
         <a href="#o-nama" data-k="nav_about" style="font-size:15px; font-weight:500; color:var(--ink);">O nama</a>
         <a href="#kontakt-footer" data-k="nav_contact" style="font-size:15px; font-weight:500; color:var(--ink);">Kontakt</a>
       </nav>
-      <div style="display:flex; align-items:center; gap:2px; border:1px solid var(--line); border-radius:999px; padding:3px; background:var(--card);">
+      <div class="jk-langwrap" style="display:flex; align-items:center; gap:2px; border:1px solid var(--line); border-radius:999px; padding:3px; background:var(--card);">
         <button onClick="{{ setSr }}" style="{{ srBtnStyle }}">SR</button>
         <button onClick="{{ setHu }}" style="{{ huBtnStyle }}">HU</button>
       </div>
+      <button class="jk-hamburger" onClick="{{ toggleMenu }}" aria-label="Meni" style="width:42px; height:42px; border:1px solid var(--line); border-radius:11px; background:var(--card); flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer; padding:0;">
+        <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size:20px; line-height:1; color:var(--ink);">✕</span>
+        </sc-if>
+        <sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}">
+          <span style="width:18px; height:2px; background:var(--ink); border-radius:2px;"></span>
+          <span style="width:18px; height:2px; background:var(--ink); border-radius:2px;"></span>
+          <span style="width:18px; height:2px; background:var(--ink); border-radius:2px;"></span>
+        </sc-if>
+      </button>
     </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="border-top:1px solid var(--line); background:var(--bg); padding:12px 18px 18px; display:flex; flex-direction:column; gap:2px;">
+      <a href="#pocetna" onClick="{{ closeMenu }}" data-k="nav_home" style="padding:12px 6px; font-size:16px; font-weight:600; color:var(--ink); border-bottom:1px solid var(--line);">Početna</a>
+      <a href="#kategorije" onClick="{{ closeMenu }}" data-k="nav_cat" style="padding:12px 6px; font-size:16px; font-weight:600; color:var(--ink); border-bottom:1px solid var(--line);">Kategorije</a>
+      <a href="#cenovnik" onClick="{{ closeMenu }}" data-k="nav_price" style="padding:12px 6px; font-size:16px; font-weight:600; color:var(--ink); border-bottom:1px solid var(--line);">Cenovnik</a>
+      <a href="#o-nama" onClick="{{ closeMenu }}" data-k="nav_about" style="padding:12px 6px; font-size:16px; font-weight:600; color:var(--ink); border-bottom:1px solid var(--line);">O nama</a>
+      <a href="#kontakt-footer" onClick="{{ closeMenu }}" data-k="nav_contact" style="padding:12px 6px; font-size:16px; font-weight:600; color:var(--ink);">Kontakt</a>
+    </div>
+    </sc-if>
   </header>
 
   <!-- ============ HERO VARIANT 1 — SPLIT ============ -->
   <sc-if value="{{ isHero1 }}" hint-placeholder-val="{{ true }}">
-  <section id="pocetna" style="scroll-margin-top:84px; max-width:1200px; margin:0 auto; padding:80px 32px 72px; display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center;">
+  <section id="pocetna" class="jk-hero" style="scroll-margin-top:84px; max-width:1200px; margin:0 auto; padding:80px 32px 72px; display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center;">
     <div>
-      <span data-k="hero_kicker" style="display:inline-block; background:var(--tint); color:var(--green); font-weight:600; font-size:13px; letter-spacing:.04em; text-transform:uppercase; padding:7px 14px; border-radius:999px;">Auto škola od poverenja • 2004</span>
-      <h1 style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:56px; line-height:1.03; letter-spacing:-.03em; margin:22px 0 0;">
+      <span data-k="hero_kicker" style="display: inline-block; background: var(--tint); color: #ec3013; font-weight: 600; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px">Auto škola od poverenja • 2004</span>
+      <h1 class="jk-h1" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:56px; line-height:1.03; letter-spacing:-.03em; margin:22px 0 0;">
         <span data-k="hero_h1a" style="background:linear-gradient(transparent 62%, var(--yellow) 62%);">Položi iz prve.</span><br>
         <span data-k="hero_h1b">Auto škola u koju veruje čitav grad.</span>
       </h1>
       <p data-k="hero_sub" style="font-size:18px; color:var(--muted); max-width:500px; margin:22px 0 30px;">Strpljivi instruktori, moderna vozila i termini koji se prilagođavaju tebi. 94% naših polaznika položi ispit na prvi put.</p>
       <div style="display:flex; gap:14px; flex-wrap:wrap;">
-        <a href="#kontakt" data-k="hero_cta1" style="background:var(--green); color:#fff; padding:15px 26px; border-radius:12px; font-weight:600; font-size:16px;" style-hover="background:var(--green-deep);">Upiši se online</a>
+        <a href="#kontakt" data-k="hero_cta1" style="color: #fff; padding: 15px 26px; font-weight: 600; font-size: 16px; background-color: #1F7A3D; border-radius: 12px" style-hover="background:var(--green-deep);">Upiši se online</a>
         <a href="#cenovnik" data-k="hero_cta2" style="background:transparent; color:var(--ink); border:1.5px solid var(--line); padding:15px 26px; border-radius:12px; font-weight:600; font-size:16px;" style-hover="border-color:var(--green);">Pogledaj cenovnik</a>
       </div>
       <div style="display:flex; gap:26px; margin-top:34px; flex-wrap:wrap;">
@@ -134,7 +179,7 @@
 
   <!-- TRUST BAND -->
   <section style="background:var(--green-deep); color:#fff;">
-    <div style="max-width:1200px; margin:0 auto; padding:44px 32px; display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center;">
+    <div class="jk-trust" style="max-width: 1200px; margin: 0 auto; padding: 44px 32px; display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; text-align: center; background-color: #123E22">
       <div><div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:38px; color:var(--yellow);">94%</div><div data-k="tb1" style="font-size:14px; color:rgba(255,255,255,.8);">položi na prvi put</div></div>
       <div><div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:38px; color:var(--yellow);">20+</div><div data-k="tb2" style="font-size:14px; color:rgba(255,255,255,.8);">godina iskustva</div></div>
       <div><div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:38px; color:var(--yellow);">12.000+</div><div data-k="tb3" style="font-size:14px; color:rgba(255,255,255,.8);">obučenih vozača</div></div>
@@ -143,13 +188,13 @@
   </section>
 
   <!-- KATEGORIJE -->
-  <section id="kategorije" style="scroll-margin-top:84px; max-width:1200px; margin:0 auto; padding:88px 32px;">
+  <section id="kategorije" class="jk-sec" style="scroll-margin-top:84px; max-width:1200px; margin:0 auto; padding:88px 32px;">
     <div style="max-width:640px; margin-bottom:44px;">
-      <span data-k="eyebrow_cat" style="color:var(--green); font-weight:600; font-size:14px; letter-spacing:.05em; text-transform:uppercase;">Kategorije i obuke</span>
-      <h2 data-k="cat_title" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:40px; letter-spacing:-.02em; margin:12px 0 10px;">Sve kategorije na jednom mestu</h2>
+      <span data-k="eyebrow_cat" style="color: #ec3013; font-weight: 600; font-size: 14px; letter-spacing: .05em; text-transform: uppercase">Kategorije i obuke</span>
+      <h2 data-k="cat_title" class="jk-h2" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:40px; letter-spacing:-.02em; margin:12px 0 10px;">Sve kategorije na jednom mestu</h2>
       <p data-k="cat_sub" style="font-size:17px; color:var(--muted); margin:0;">Od automobila do autobusa — izaberi kategoriju i mi te vodimo do vozačke dozvole.</p>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+    <div class="jk-grid3" style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
       <div onClick="{{ goB }}" style="background:var(--card); border:1px solid var(--line); border-radius:18px; padding:26px; cursor:pointer;" style-hover="border-color:var(--green); transform:translateY(-3px);">
         <div style="width:48px; height:48px; border-radius:12px; background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:22px; margin-bottom:16px;">B</div>
         <h3 data-k="catB_t" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:20px; margin:0 0 6px;">B kategorija — automobil</h3>
@@ -185,33 +230,33 @@
 
   <!-- ZAŠTO JOKER -->
   <section style="background:var(--tint);">
-    <div style="max-width:1200px; margin:0 auto; padding:88px 32px; display:grid; grid-template-columns:.9fr 1.1fr; gap:56px; align-items:end;">
+    <div class="jk-why jk-sec" style="max-width:1200px; margin:0 auto; padding:88px 32px; display:grid; grid-template-columns:.9fr 1.1fr; gap:56px; align-items:end;">
       <div>
-        <span data-k="eyebrow_why" style="color:var(--green); font-weight:600; font-size:14px; letter-spacing:.05em; text-transform:uppercase;">Zašto baš Joker</span>
-        <h2 data-k="why_title" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:40px; letter-spacing:-.02em; margin:12px 0 14px;">Poverenje se gradi na svakom času</h2>
+        <span data-k="eyebrow_why" style="color: #ec3013; font-weight: 600; font-size: 14px; letter-spacing: .05em; text-transform: uppercase">Zašto baš Joker</span>
+        <h2 data-k="why_title" class="jk-h2" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:40px; letter-spacing:-.02em; margin:12px 0 14px;">Poverenje se gradi na svakom času</h2>
         <p data-k="why_sub" style="font-size:17px; color:var(--muted); margin:0 0 26px;">Ne obećavamo čuda — dajemo ti sve što ti treba da samouvereno izađeš na ispit i zauvek ostaneš siguran vozač.</p>
         <div style="border-radius:18px; overflow:hidden; aspect-ratio:16/10;">
           <image-slot id="why-img" src="assets/why-img.webp" shape="rect" placeholder="Fotografija instruktora / škole"></image-slot>
         </div>
       </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
+      <div class="jk-why-cards" style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
         <div style="background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px;">
-          <div style="width:38px; height:38px; border-radius:10px; background:var(--tint); color:var(--green); display:flex; align-items:center; justify-content:center; font-weight:800; margin-bottom:14px; font-family:'Bricolage Grotesque',sans-serif;">01</div>
+          <div style="width: 38px; height: 38px; border-radius: 10px; background: var(--tint); color: #ec3013; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 14px; font-family: 'Bricolage Grotesque',sans-serif">01</div>
           <h4 data-k="why1_t" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:18px; margin:0 0 6px;">Strpljivi instruktori</h4>
           <p data-k="why1_d" style="font-size:14.5px; color:var(--muted); margin:0;">Bez vike i pritiska. Objašnjavamo dok ti ne bude potpuno jasno.</p>
         </div>
         <div style="background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px;">
-          <div style="width:38px; height:38px; border-radius:10px; background:var(--tint); color:var(--green); display:flex; align-items:center; justify-content:center; font-weight:800; margin-bottom:14px; font-family:'Bricolage Grotesque',sans-serif;">02</div>
+          <div style="width: 38px; height: 38px; border-radius: 10px; background: var(--tint); color: #ec3013; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 14px; font-family: 'Bricolage Grotesque',sans-serif">02</div>
           <h4 data-k="why2_t" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:18px; margin:0 0 6px;">Moderna vozila</h4>
           <p data-k="why2_d" style="font-size:14.5px; color:var(--muted); margin:0;">Nova, redovno servisirana vozila sa duplim komandama.</p>
         </div>
         <div style="background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px;">
-          <div style="width:38px; height:38px; border-radius:10px; background:var(--tint); color:var(--green); display:flex; align-items:center; justify-content:center; font-weight:800; margin-bottom:14px; font-family:'Bricolage Grotesque',sans-serif;">03</div>
+          <div style="width: 38px; height: 38px; border-radius: 10px; background: var(--tint); color: #ec3013; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 14px; font-family: 'Bricolage Grotesque',sans-serif">03</div>
           <h4 data-k="why3_t" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:18px; margin:0 0 6px;">Fleksibilni termini</h4>
           <p data-k="why3_d" style="font-size:14.5px; color:var(--muted); margin:0;">Časovi ujutru, popodne ili vikendom — kako tebi odgovara.</p>
         </div>
         <div style="background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px;">
-          <div style="width:38px; height:38px; border-radius:10px; background:var(--tint); color:var(--green); display:flex; align-items:center; justify-content:center; font-weight:800; margin-bottom:14px; font-family:'Bricolage Grotesque',sans-serif;">04</div>
+          <div style="width: 38px; height: 38px; border-radius: 10px; background: var(--tint); color: #ec3013; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 14px; font-family: 'Bricolage Grotesque',sans-serif">04</div>
           <h4 data-k="why4_t" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:18px; margin:0 0 6px;">Visok procenat prolaznosti</h4>
           <p data-k="why4_d" style="font-size:14.5px; color:var(--muted); margin:0;">94% naših polaznika položi ispit iz prvog puta.</p>
         </div>
@@ -220,13 +265,13 @@
   </section>
 
   <!-- CENOVNIK -->
-  <section id="cenovnik" style="scroll-margin-top:84px; max-width:1200px; margin:0 auto; padding:88px 32px;">
+  <section id="cenovnik" class="jk-sec" style="scroll-margin-top:84px; max-width:1200px; margin:0 auto; padding:88px 32px;">
     <div style="text-align:center; max-width:640px; margin:0 auto 44px;">
-      <span data-k="eyebrow_price" style="color:var(--green); font-weight:600; font-size:14px; letter-spacing:.05em; text-transform:uppercase;">Cenovnik</span>
-      <h2 data-k="price_title" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:40px; letter-spacing:-.02em; margin:12px 0 10px;">Jasne cene, bez skrivenih troškova</h2>
+      <span data-k="eyebrow_price" style="color: #ec3013; font-weight: 600; font-size: 14px; letter-spacing: .05em; text-transform: uppercase">Cenovnik</span>
+      <h2 data-k="price_title" class="jk-h2" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:40px; letter-spacing:-.02em; margin:12px 0 10px;">Jasne cene, bez skrivenih troškova</h2>
       <p data-k="price_sub" style="font-size:17px; color:var(--muted); margin:0;">Kompletne cene obuke. Moguće plaćanje na više rata.</p>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:22px; align-items:start;">
+    <div class="jk-grid3" style="display:grid; grid-template-columns:repeat(3,1fr); gap:22px; align-items:start;">
       <div style="background:var(--card); border:1px solid var(--line); border-radius:20px; padding:30px;">
         <h3 data-k="pA_t" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:20px; margin:0;">A kategorija</h3>
         <div style="display:flex; align-items:baseline; gap:6px; margin:14px 0 4px;"><span style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:36px;">59.900</span><span style="color:var(--muted); font-weight:600;">RSD</span></div>
@@ -268,12 +313,12 @@
 
   <!-- UTISCI -->
   <section id="utisci" style="scroll-margin-top:84px; background:var(--tint);">
-    <div style="max-width:1200px; margin:0 auto; padding:88px 32px;">
+    <div class="jk-sec" style="max-width:1200px; margin:0 auto; padding:88px 32px;">
       <div style="text-align:center; max-width:600px; margin:0 auto 44px;">
-        <span data-k="eyebrow_test" style="color:var(--green); font-weight:600; font-size:14px; letter-spacing:.05em; text-transform:uppercase;">Utisci</span>
-        <h2 data-k="test_title" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:40px; letter-spacing:-.02em; margin:12px 0 0;">Šta kažu naši polaznici</h2>
+        <span data-k="eyebrow_test" style="color: #ec3013; font-weight: 600; font-size: 14px; letter-spacing: .05em; text-transform: uppercase">Utisci</span>
+        <h2 data-k="test_title" class="jk-h2" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:40px; letter-spacing:-.02em; margin:12px 0 0;">Šta kažu naši polaznici</h2>
       </div>
-      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:22px;">
+      <div class="jk-grid3" style="display:grid; grid-template-columns:repeat(3,1fr); gap:22px;">
         <div style="background:var(--card); border:1px solid var(--line); border-radius:18px; padding:28px;">
           <div style="color:var(--yellow); font-size:18px; margin-bottom:12px; letter-spacing:2px;">★★★★★</div>
           <p style="font-size:15.5px; margin:0 0 20px; line-height:1.6;">„Užasno sam se plašila vožnje, ali moj instruktor je bio toliko strpljiv da sam položila iz prve. Iskrena preporuka!”</p>
@@ -303,7 +348,7 @@
   </section>
 
   <!-- O NAMA -->
-  <section id="o-nama" style="scroll-margin-top:84px; max-width:1200px; margin:0 auto; padding:88px 32px; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;">
+  <section id="o-nama" class="jk-about" style="scroll-margin-top:84px; max-width:1200px; margin:0 auto; padding:88px 32px; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;">
     <div onTouchStart="{{ onAboutTouchStart }}" onTouchEnd="{{ onAboutTouchEnd }}" style="position:relative; border-radius:20px; overflow:hidden; aspect-ratio:4/3; background:var(--tint);">
       <div style="display:flex; width:100%; height:100%; transform:translateX({{ aboutShift }}); transition:transform .45s cubic-bezier(.4,0,.2,1);">
         <div style="min-width:100%; height:100%;"><image-slot id="about-img-1" src="assets/about-img-1.webp" shape="rect" fit="cover" placeholder="Fotografija 1 — tim / prostor"></image-slot></div>
@@ -317,8 +362,8 @@
       </div>
     </div>
     <div>
-      <span data-k="eyebrow_about" style="color:var(--green); font-weight:600; font-size:14px; letter-spacing:.05em; text-transform:uppercase;">O nama</span>
-      <h2 data-k="about_title" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:40px; letter-spacing:-.02em; margin:12px 0 16px;">Više od 20 godina uz vozače našeg grada</h2>
+      <span data-k="eyebrow_about" style="color: #ec3013; font-weight: 600; font-size: 14px; letter-spacing: .05em; text-transform: uppercase">O nama</span>
+      <h2 data-k="about_title" class="jk-h2" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:40px; letter-spacing:-.02em; margin:12px 0 16px;">Više od 20 godina uz vozače našeg grada</h2>
       <p data-k="about_p1" style="font-size:17px; color:var(--muted); margin:0 0 16px;">Auto škola Joker osnovana je 2004. godine sa jednostavnim ciljem — da svaki polaznik postane siguran, odgovoran i samouveren vozač. Kroz našu školu prošlo je preko 12.000 polaznika.</p>
       <p data-k="about_p2" style="font-size:17px; color:var(--muted); margin:0;">Naš tim čine licencirani instruktori sa dugogodišnjim iskustvom, a nastavu držimo na srpskom i mađarskom jeziku, kako bi se svako osećao prijatno.</p>
     </div>
@@ -326,10 +371,10 @@
 
   <!-- KONTAKT -->
   <section id="kontakt" style="scroll-margin-top:84px; background:var(--green-deep); color:#fff;">
-    <div style="max-width:1200px; margin:0 auto; padding:88px 32px; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;">
+    <div class="jk-contact" style="max-width:1200px; margin:0 auto; padding:88px 32px; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;">
       <div>
         <span data-k="eyebrow_contact" style="color:var(--yellow); font-weight:600; font-size:14px; letter-spacing:.05em; text-transform:uppercase;">Upis u toku</span>
-        <h2 data-k="contact_title" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:40px; letter-spacing:-.02em; margin:12px 0 14px;">Prijavi se za upis</h2>
+        <h2 data-k="contact_title" class="jk-h2" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:40px; letter-spacing:-.02em; margin:12px 0 14px;">Prijavi se za upis</h2>
         <p data-k="contact_sub" style="font-size:17px; color:rgba(255,255,255,.82); margin:0 0 28px;">Ostavi svoje podatke i javljamo ti se istog dana sa svim informacijama.</p>
         <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:13px;">
           <li style="display:flex; gap:11px; align-items:center; font-size:16px;"><span style="color:var(--yellow); font-weight:800;">✓</span> Odgovaramo istog dana</li>
@@ -406,7 +451,7 @@
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:900},&quot;heroVariant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;1&quot;,&quot;2&quot;,&quot;3&quot;],&quot;default&quot;:&quot;1&quot;,&quot;tsType&quot;:&quot;'1'|'2'|'3'&quot;,&quot;section&quot;:&quot;Hero&quot;,&quot;label&quot;:&quot;Hero varijanta&quot;},&quot;showPromoBar&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Opšte&quot;,&quot;label&quot;:&quot;Prikaži promo traku&quot;}}">
 class Component extends DCLogic {
   rootRef = React.createRef();
-  state = { lang: 'sr', aboutSlide: 0 };
+  state = { lang: 'sr', aboutSlide: 0, menuOpen: false };
 
   dict = {
     promo: { sr: 'Letnja akcija — upiši se u julu i dobij 2 gratis časa vožnje', hu: 'Nyári akció — iratkozz be júliusban és kapsz 2 ingyen vezetésórát' },
@@ -540,6 +585,10 @@ class Component extends DCLogic {
       goON: () => { window.location.href = 'kategorija.html?kat=ON'; },
       setSr: () => this.setState({ lang: 'sr' }),
       setHu: () => this.setState({ lang: 'hu' }),
+      menuOpen: this.state.menuOpen,
+      menuClosed: !this.state.menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
       srBtnStyle: btn(sr),
       huBtnStyle: btn(!sr),
       aboutShift: `-${(this.state.aboutSlide||0)*100}%`,
